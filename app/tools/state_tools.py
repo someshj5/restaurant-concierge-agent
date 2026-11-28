@@ -15,6 +15,7 @@ from app.core.logger import (
 
 @tool
 def save_customer_preferences(
+    *,
     preferred_cuisines: list[str] | None = None,
     preferred_area: str | None = None,
     max_budget: int | None = None,
@@ -174,3 +175,26 @@ def get_request_context(
     log_tool_success("get_request_context")
 
     return result
+
+@tool
+def get_selected_restaurant(
+    runtime: ToolRuntime[
+        RestaurantRuntimeContext,
+        RestaurantAgentState
+    ],
+) -> dict:
+    """
+    Retrieve the restaurant selected by the customer
+    in the current conversation.
+    """
+
+    log_tool_start("get_selected_restaurant")
+
+    restaurant = runtime.state.get("selected_restaurant")
+
+    log_tool_success("get_selected_restaurant")
+
+    if not restaurant:
+        return {"message": "No restaurant has been selected yet."}
+
+    return restaurant
