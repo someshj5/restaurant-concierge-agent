@@ -1,0 +1,15 @@
+
+langchain
+langchain-openai
+langgraph
+langgraph-checkpoint-postgres
+pydantic>=2
+pydantic-settings
+python-dotenv
+fastapi
+uvicorn[standard]
+sqlalchemy
+psycopg[binary]
+httpx
+pytest
+langsmith
